@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dogão do Tigrão</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff7a00">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>🐯 Dogão do Tigrão</header>
+
+<div class="container">
+
+<div class="section-title">🌭 Cardápio Tradicional</div>
+<div class="grid" id="tradicional"></div>
+
+<div class="section-title">🧀 Cardápio Especial</div>
+<div class="grid" id="especial"></div>
+
+</div>
+
+<div class="cart-btn" onclick="toggleCart()">🛒 (<span id="count">0</span>)</div>
+
+<div class="cart-modal" id="cartModal">
+
+<div class="drag-bar" id="dragBar"></div>
+
+<h2>Finalizar Pedido</h2>
+
+<input type="text" id="nome" placeholder="Seu nome">
+<select id="bairro">
+<option value="">Selecione seu bairro</option>
+<option value="3">Centro - R$3</option>
+<option value="4">Vila Esperança - R$4</option>
+<option value="5">Jardim Brasil - R$5</option>
+<option value="6">Residencial 2000 - R$6</option>
+</select>
+
+<textarea id="endereco" placeholder="Rua, número, complemento"></textarea>
+
+<div id="cartItems"></div>
+
+<h3>Subtotal: R$ <span id="subtotal">0</span></h3>
+<h3>Taxa: R$ <span id="taxa">0</span></h3>
+<h2>Total: R$ <span id="total">0</span></h2>
+
+<h3>Pagamento</h3>
+
+<select id="pagamento" onchange="verificarPagamento()">
+<option value="">Selecione</option>
+<option value="PIX">PIX</option>
+<option value="Dinheiro">Dinheiro</option>
+<option value="Cartão">Cartão</option>
+</select>
+
+<input type="number" id="troco" placeholder="Troco para quanto?" style="display:none;">
+
+<div id="pixArea" style="display:none;">
+<p><strong>Chave PIX:</strong> 067.094.116-64</p>
+<p><strong>Nome:</strong> Eduardo Luiz Xavier Fontes</p>
+<p><strong>Banco:</strong> Nubank</p>
+<button onclick="copiarPix()" class="btn">Copiar Chave PIX</button>
+</div>
+
+<button class="checkout" onclick="checkout()">Finalizar Pedido</button>
+
+</div>
+
+<div id="whatsBtn" onclick="checkout()">
+Finalizar no WhatsApp • R$ <span id="totalBtn">0</span>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

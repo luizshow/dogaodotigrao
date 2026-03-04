@@ -1,0 +1,10 @@
+
+{
+"name": "Dogão do Tigrão",
+"short_name": "Dogão",
+"start_url": "index.html",
+"display": "standalone",
+"background_color": "#111111",
+"theme_color": "#ff7a00",
+"icons": []
+}
